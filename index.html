@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tesla & the Pecking Order: When Signaling Theory Meets a Story Stock</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #0a0a0a;
+    color: #1a1a2e;
+  }
+
+  .slide {
+    width: 1280px;
+    height: 720px;
+    margin: 40px auto;
+    padding: 60px 80px;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    page-break-after: always;
+  }
+
+  /* Accent bar */
+  .slide::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 6px;
+    background: linear-gradient(90deg, #1a1a2e, #e94560);
+  }
+
+  .slide-number {
+    position: absolute;
+    bottom: 30px; right: 50px;
+    font-size: 13px;
+    color: #999;
+    font-weight: 500;
+  }
+
+  .footer-line {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, #1a1a2e, #e94560);
+  }
+
+  .course-tag {
+    position: absolute;
+    bottom: 30px; left: 80px;
+    font-size: 12px;
+    color: #999;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+
+  /* Title slide */
+  .slide.title-slide {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+  }
+
+  .slide.title-slide::before {
+    background: linear-gradient(90deg, #e94560, #e94560);
+    height: 6px;
+  }
+
+  .title-slide h1 {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+  }
+
+  .title-slide h1 span {
+    color: #e94560;
+  }
+
+  .title-slide .subtitle {
+    font-size: 22px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 40px;
+  }
+
+  .title-slide .meta {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Content slides */
+  .slide h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+
+  .slide h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #e94560;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .two-col {
+    display: flex;
+    gap: 50px;
+    margin-top: 10px;
+  }
+
+  .col { flex: 1; }
+
+  .theory-box {
+    background: #f8f9fa;
+    border-left: 4px solid #1a1a2e;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .theory-box h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+  }
+
+  .theory-box p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #444;
+  }
+
+  .reality-box {
+    background: #fff5f5;
+    border-left: 4px solid #e94560;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .reality-box h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #e94560;
+    margin-bottom: 8px;
+  }
+
+  .reality-box p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #444;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 10px;
+  }
+
+  .timeline-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .timeline-date {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a2e;
+    min-width: 80px;
+    padding-top: 2px;
+  }
+
+  .timeline-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: #e94560;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  .timeline-content {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #333;
+  }
+
+  .timeline-content strong { color: #1a1a2e; }
+
+  .amount {
+    font-weight: 700;
+    color: #e94560;
+  }
+
+  .highlight-stat {
+    text-align: center;
+    padding: 24px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+
+  .highlight-stat .number {
+    font-size: 42px;
+    font-weight: 700;
+    color: #e94560;
+    display: block;
+  }
+
+  .highlight-stat .label {
+    font-size: 14px;
+    color: #666;
+    margin-top: 4px;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 20px;
+    margin-top: 15px;
+    margin-bottom: 25px;
+  }
+
+  .stats-row .highlight-stat { flex: 1; }
+
+  .bullet-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .bullet-list li {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+    padding: 8px 0 8px 24px;
+    position: relative;
+  }
+
+  .bullet-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: #e94560;
+    font-weight: 600;
+  }
+
+  .bullet-list li strong { color: #1a1a2e; }
+
+  .takeaway-box {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: white;
+    padding: 28px 32px;
+    border-radius: 12px;
+    margin-top: 20px;
+  }
+
+  .takeaway-box h4 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #e94560;
+  }
+
+  .takeaway-box p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .vs-container {
+    display: flex;
+    align-items: stretch;
+    gap: 30px;
+    margin-top: 15px;
+  }
+
+  .vs-box {
+    flex: 1;
+    padding: 24px;
+    border-radius: 12px;
+  }
+
+  .vs-box.theory {
+    background: #f0f4ff;
+    border: 2px solid #c5d5ff;
+  }
+
+  .vs-box.reality {
+    background: #fff0f0;
+    border: 2px solid #ffc5c5;
+  }
+
+  .vs-box h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .vs-box.theory h4 { color: #1a1a2e; }
+  .vs-box.reality h4 { color: #e94560; }
+
+  .vs-box ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .vs-box ul li {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #444;
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .vs-box.theory ul li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #1a1a2e;
+  }
+
+  .vs-box.reality ul li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #e94560;
+  }
+
+  .vs-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: #ccc;
+  }
+
+  @media print {
+    body { background: white; }
+    .slide { box-shadow: none; margin: 0; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: Title -->
+<div class="slide title-slide">
+  <h1>Tesla & the <span>Pecking Order</span></h1>
+  <div class="subtitle">When Signaling Theory Meets a Story Stock</div>
+  <div class="meta">MGT 541 · Corporate Finance · Professor Kelly Shue</div>
+  <div class="footer-line"></div>
+</div>
+
+<!-- SLIDE 2: The Theory -->
+<div class="slide">
+  <h3>The Textbook Prediction</h3>
+  <h2>Equity Issuance Should Be Bad News</h2>
+
+  <div class="vs-container">
+    <div class="vs-box theory">
+      <h4>📘 Pecking Order Theory</h4>
+      <ul>
+        <li>Managers know more than outside investors (asymmetric information)</li>
+        <li>Firms prefer: internal funds → debt → equity (last resort)</li>
+        <li>Issuing equity signals managers think the stock is <strong>overvalued</strong></li>
+        <li>Empirically: SEO announcements cause <strong>~2-3% stock price drops</strong></li>
+      </ul>
+    </div>
+    <div class="vs-divider">vs.</div>
+    <div class="vs-box reality">
+      <h4>🚗 Tesla's Reality</h4>
+      <ul>
+        <li>Raised <strong>$12B+ in equity</strong> in 2020 alone across three offerings</li>
+        <li>Stock price rose <strong>740%</strong> that same year</li>
+        <li>Market treated each raise as a <strong>non-event or bullish signal</strong></li>
+        <li>Investors competed to buy diluted shares</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="takeaway-box">
+    <h4>The Puzzle</h4>
+    <p>If equity issuance signals overvaluation, why did Tesla's stock keep rising through $12B of dilution? Is pecking order theory broken — or is something else going on?</p>
+  </div>
+
+  <div class="course-tag">MGT 541 · Lecture 5 Supplement</div>
+  <div class="slide-number">2 / 5</div>
+  <div class="footer-line"></div>
+</div>
+
+<!-- SLIDE 3: The Timeline -->
+<div class="slide">
+  <h3>Case Study</h3>
+  <h2>Tesla's Capital Raises: A Timeline</h2>
+
+  <div class="two-col">
+    <div class="col">
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">Feb 2020</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content"><span class="amount">$2.3B</span> equity raise. Stock at ~$800/share (pre-split). Already doubled in 2 months.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Aug 2020</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">5-for-1 stock split. Retail frenzy intensifies. S&P 500 inclusion imminent.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Sep 2020</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content"><span class="amount">$5B</span> "at-the-market" offering. Largest ever. Stock barely flinches.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Dec 2020</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content"><span class="amount">$5B</span> more equity. Second mega-raise in 3 months. $10B in one quarter.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Dec 2020</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">Added to S&P 500. Largest-ever index inclusion. Forced buying from index funds.</div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="highlight-stat">
+        <span class="number">$12.3B</span>
+        <span class="label">Total equity raised in 2020</span>
+      </div>
+      <div class="highlight-stat">
+        <span class="number">+740%</span>
+        <span class="label">TSLA stock return in 2020</span>
+      </div>
+      <div class="highlight-stat">
+        <span class="number">~0%</span>
+        <span class="label">Price drop on offering announcements</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="course-tag">MGT 541 · Lecture 5 Supplement</div>
+  <div class="slide-number">3 / 5</div>
+  <div class="footer-line"></div>
+</div>
+
+<!-- SLIDE 4: Why Theory Didn't Hold -->
+<div class="slide">
+  <h3>Analysis</h3>
+  <h2>Why Didn't the Market Punish Tesla?</h2>
+
+  <div class="two-col">
+    <div class="col">
+      <div class="theory-box">
+        <h4>1. Growth Narrative Dominates</h4>
+        <p>Investors priced Tesla on future TAM (total addressable market), not current fundamentals. Equity issuance funded Gigafactories — perceived as value-creating, not a distress signal.</p>
+      </div>
+      <div class="theory-box">
+        <h4>2. "At-the-Market" Structure</h4>
+        <p>Tesla used ATM offerings — shares sold gradually into the open market, no single announcement shock. This mechanically blunted the signal that pecking order theory relies on.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="reality-box">
+        <h4>3. Demand Exceeded Supply</h4>
+        <p>S&P 500 inclusion created forced buying. Retail investors (Robinhood era) and passive index funds absorbed dilution. More buyers than shares, regardless of signal.</p>
+      </div>
+      <div class="reality-box">
+        <h4>4. Asymmetric Information... Reversed?</h4>
+        <p>Tesla bulls argued <strong>they</strong> knew more than management about Tesla's potential. Musk himself called the stock "too high" in May 2020. The market disagreed and kept buying. Who has the information advantage here?</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="course-tag">MGT 541 · Lecture 5 Supplement</div>
+  <div class="slide-number">4 / 5</div>
+  <div class="footer-line"></div>
+</div>
+
+<!-- SLIDE 5: Takeaways -->
+<div class="slide">
+  <h3>Discussion</h3>
+  <h2>What Tesla Teaches Us About Signaling</h2>
+
+  <ul class="bullet-list" style="margin-bottom: 20px;">
+    <li><strong>Pecking order theory isn't "wrong" — but it has boundary conditions.</strong> The ~3% SEO discount holds on average. Tesla is not average. Theory works best for mature firms in efficient markets with rational marginal investors.</li>
+    <li><strong>Narrative can override signal.</strong> When investors believe in exponential growth, equity issuance looks like "fueling the rocket" rather than "dumping overvalued stock." The signal depends on the receiver's priors.</li>
+    <li><strong>Market structure matters.</strong> ATM offerings, index inclusion, and passive fund flows can mechanically suppress the price impact that signaling theory predicts. The plumbing of the market shapes the signal.</li>
+    <li><strong>Who actually has the information advantage?</strong> Musk publicly said the stock was overvalued and still raised $12B. The market knew and didn't care. When information asymmetry collapses, so does the pecking order prediction.</li>
+  </ul>
+
+  <div class="takeaway-box">
+    <h4>The Big Question for Discussion</h4>
+    <p>If Tesla's equity raises were clearly opportunistic — Musk literally tweeted "stock price too high imo" — and the market still didn't punish it... does that mean markets were inefficient, or that the signaling model needs updating for an era of narrative-driven investing and passive flows?</p>
+  </div>
+
+  <div class="course-tag">MGT 541 · Lecture 5 Supplement</div>
+  <div class="slide-number">5 / 5</div>
+  <div class="footer-line"></div>
+</div>
+
+</body>
+</html>
