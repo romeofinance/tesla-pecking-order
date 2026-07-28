@@ -12,7 +12,7 @@ A 5-slide lecture supplement for MGT 541 (Corporate Finance) exploring how Tesla
 
 ## Files
 
-- `Tesla & the Pecking Order.pdf` — Slide deck (5 slides)
+- [Download Tesla & the Pecking Order.pdf](https://raw.githubusercontent.com/romeofinance/tesla-pecking-order/main/Tesla%20%26%20the%20Pecking%20Order.pdf) — Slide deck (5 slides)
 - `index.html` — Source (HTML/CSS)
 
 ## View Online
